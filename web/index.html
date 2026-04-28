@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restock Radar</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Local-first inventory planning</p>
+        <h1>Restock Radar</h1>
+        <p class="subhead">Turn messy stock and sales exports into a reorder queue, stockout forecast, and vendor purchase plan.</p>
+      </div>
+      <div class="summary-card">
+        <span id="skuCount">0</span>
+        <label>SKUs analyzed</label>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel intake">
+        <h2>Inventory Intake</h2>
+        <div class="actions">
+          <button id="loadSample">Load realistic sample</button>
+          <label class="file-button">Upload CSV<input id="fileInput" type="file" accept=".csv,text/csv" /></label>
+        </div>
+        <textarea id="csvInput" spellcheck="false" placeholder="Paste Shopify/Square/manual inventory CSV here. Required fields are mapped flexibly: sku, product/name, stock/current_stock."></textarea>
+        <button id="analyzeButton" class="primary">Analyze restock risk</button>
+        <p class="note">No data leaves this machine. Reports are saved locally under <code>outputs/</code>.</p>
+        <p id="errorBox" class="error"></p>
+      </div>
+
+      <div class="panel metrics">
+        <h2>Decision Snapshot</h2>
+        <div class="metric-row"><span>Critical stockouts</span><strong id="criticalCount">-</strong></div>
+        <div class="metric-row"><span>Reorder now</span><strong id="highCount">-</strong></div>
+        <div class="metric-row"><span>Purchase cost</span><strong id="purchaseCost">-</strong></div>
+        <div class="metric-row"><span>Revenue at risk</span><strong id="revenueRisk">-</strong></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Reorder Queue</h2>
+        <button id="copyMarkdown">Copy Markdown report</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Product</th>
+              <th>Vendor</th>
+              <th>Severity</th>
+              <th>Days left</th>
+              <th>ROP</th>
+              <th>Order</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="queueBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Vendor Purchase Board</h2>
+        <div id="vendorBoard" class="cards"></div>
+      </div>
+      <div class="panel">
+        <h2>Risk Lanes</h2>
+        <div id="lanes" class="lanes"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

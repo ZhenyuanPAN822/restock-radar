@@ -1,0 +1,3 @@
+item_code,title,supplier,inventory_quantity,inbound,cost_price,retail_price,supplier_lead_time,case_pack,units_7d,units_30d,units_90d
+ALT-001,Reusable Tote,PrintHouse,6,0,3.20,14.00,21,25,14,62,145
+ALT-002,Sticker Pack,PrintHouse,140,0,0.35,3.00,21,100,7,28,90

@@ -1,0 +1,31 @@
+SKU,Product,Vendor,Category,Stock,Incoming,Cost,Price,Lead Time,MOQ,Sales 7d,Sales 30d,Sales 90d,Location,Notes
+BLEND-001,House Espresso Beans,North Roast,Coffee,12,0,6.20,16.00,10,12,42,155,390,Main,fast seller
+BLEND-002,Decaf Blend,North Roast,Coffee,28,12,6.50,16.00,14,12,10,38,95,Main,
+TEA-014,Jasmine Green Tea,Leafline,Tea,4,0,3.10,9.50,21,24,18,44,92,Main,seasonal spike
+TEA-022,Masala Chai Tin,Leafline,Tea,0,0,4.25,12.00,21,24,9,42,120,Main,out of stock
+MUG-101,Stoneware Mug Blue,Clay & Co,Merch,17,0,5.50,18.00,35,18,7,25,88,Main,
+MUG-102,Stoneware Mug White,Clay & Co,Merch,3,18,5.50,18.00,35,18,13,42,96,Main,inbound late
+SYR-009,Vanilla Syrup 750ml,SweetWorks,Syrup,7,0,4.80,13.00,12,6,16,54,138,Main,
+SYR-010,Caramel Syrup 750ml,SweetWorks,Syrup,21,0,4.80,13.00,12,6,5,29,75,Main,
+CUP-012,Compostable 12oz Cups,PackRight,Packaging,95,200,0.07,0.20,9,100,340,1200,3500,Backroom,
+CUP-016,Compostable 16oz Cups,PackRight,Packaging,40,0,0.09,0.25,9,100,310,990,3100,Backroom,
+LID-012,Sip Lids 12/16oz,PackRight,Packaging,25,0,0.03,0.10,9,100,360,1180,3300,Backroom,
+NAP-001,Kraft Napkins,PackRight,Packaging,500,0,0.01,0.04,14,500,160,700,2100,Backroom,
+MILK-OAT,Oat Milk Barista,FreshDrop,Milk,18,24,1.95,5.00,4,12,58,250,780,Fridge,
+MILK-ALM,Almond Milk Barista,FreshDrop,Milk,5,0,2.05,5.00,4,12,26,105,280,Fridge,
+MILK-SOY,Soy Milk Barista,FreshDrop,Milk,36,0,1.70,4.50,4,12,8,34,110,Fridge,
+PASTRY-CR,Croissant,FairBake,Food,30,0,1.10,4.25,2,20,120,530,1400,Front,perishable
+PASTRY-MF,Blueberry Muffin,FairBake,Food,8,0,0.95,3.75,2,20,86,290,700,Front,weekend spike
+PASTRY-VG,Vegan Banana Bread,FairBake,Food,2,0,1.40,4.50,3,12,18,70,160,Front,
+FILTER-01,V60 Paper Filters,BrewGear,Gear,9,0,2.60,8.00,18,10,5,18,66,Main,
+FILTER-02,Aeropress Filters,BrewGear,Gear,55,0,2.20,7.00,18,10,1,5,18,Main,slow mover
+BEAN-ETH,Ethiopia Single Origin,North Roast,Coffee,6,0,8.80,22.00,10,12,22,86,210,Main,
+BEAN-COL,Colombia Single Origin,North Roast,Coffee,31,0,8.10,21.00,10,12,11,47,160,Main,
+CHOC-01,Dark Chocolate Bar,CacaoWorks,Retail,14,0,2.50,7.50,16,24,8,30,100,Main,
+CHOC-02,Milk Chocolate Bar,CacaoWorks,Retail,49,0,2.20,7.00,16,24,3,15,50,Main,
+GRAN-01,House Granola,Local Pantry,Retail,1,0,3.30,10.00,7,12,12,50,130,Main,
+HONEY-01,Local Honey Jar,Local Pantry,Retail,20,0,4.00,12.00,14,12,2,12,44,Main,
+MATCHA-01,Ceremonial Matcha,Leafline,Tea,3,0,12.50,32.00,21,6,7,20,38,Main,
+SOAP-01,Hand Soap Refill,CleanCo,Supplies,2,0,3.00,0,14,6,4,20,60,Backroom,internal supply
+CLEAN-01,Surface Sanitizer,CleanCo,Supplies,10,0,2.80,0,14,6,2,9,24,Backroom,
+CARD-01,Gift Cards Blank,PrintHouse,Merch,200,0,0.12,0,30,100,4,18,75,Office,
