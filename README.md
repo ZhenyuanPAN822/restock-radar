@@ -1,117 +1,117 @@
 # Restock Radar
 
-English | [中文](README.zh-CN.md)
+中文 | [English](README.md)
 
-Local-first inventory reorder planning for small shops that need to know what to buy before shelves go empty.
+给小店和独立经营者用的本地库存补货雷达：在断货之前告诉你今天该补什么、向谁补、补多少。
 
-- Imports messy Shopify/Square/manual CSV exports with flexible column mapping.
-- Calculates reorder points, safety stock, stockout dates, vendor purchase cost, and ABC/XYZ priority.
-- Produces a browser dashboard plus Markdown/JSON reports you can review before placing orders.
+- 支持常见 Shopify / Square / 手工表格导出的 CSV，并做弹性字段映射。
+- 计算补货点、安全库存、预计断货日期、供应商采购金额和 ABC/XYZ 优先级。
+- 提供本地浏览器看板，并导出 Markdown / JSON 报告。
 
 ![Restock Radar demo](docs/restock-radar-demo.png)
 
-Quick demo:
+快速演示：
 
 ```bash
 python server.py
-# open http://127.0.0.1:8783
+# 打开 http://127.0.0.1:8783
 ```
 
 ## Hero Section
 
-Restock Radar turns stock counts and recent sales exports into a reorder queue, stockout forecast, and vendor purchase board. It is for small retail, cafe, studio, and e-commerce operators who are still using spreadsheets or POS exports to decide what to reorder.
+Restock Radar 会把库存数量和近期销售数据转成补货队列、断货预测和供应商采购看板。它适合还在用表格或 POS 导出来做补货判断的小型零售店、咖啡店、工作室和电商店主。
 
-## Problem
+## 问题
 
-Small operators often know which shelf looks thin, but they still need to check current stock, recent sales, supplier lead time, minimum order quantity, inbound purchase orders, and cash tied up in inventory. That work is easy to postpone until a fast mover runs out or a slow mover eats shelf space.
+很多小店其实知道哪些货架快空了，但真正下单前还要查当前库存、近期销量、供应商交期、最小起订量、在途库存，以及这次采购会占用多少现金。这个流程很容易被拖到最后，结果要么畅销品断货，要么慢销品继续占用货架和资金。
 
-## Why Existing Approaches Are Not Enough
+## 为什么现有方式不够
 
-Spreadsheets can hold the data, but they usually do not explain which SKUs deserve action today. POS platforms may show low stock, but small teams still need a local way to test reorder assumptions, inspect vendor batches, and generate a practical purchase queue without committing to a full inventory suite.
+表格能存数据，但通常不会告诉你今天最该处理哪些 SKU。POS 或电商后台可能会显示低库存，但小团队仍然需要一个本地工具，把导出的库存和销量数据变成补货优先级、供应商批次和可复核的采购建议，而不是马上迁移到复杂的库存系统。
 
-## What This Project Does
+## 这个项目做什么
 
-CSV export or pasted CSV -> flexible column mapping -> demand velocity and lead-time analysis -> reorder point, safety stock, stockout forecast, vendor board, Markdown/JSON report.
+CSV 导出或粘贴 CSV -> 弹性字段映射 -> 销售速度和交期分析 -> 补货点、安全库存、断货预测、供应商看板、Markdown/JSON 报告。
 
 ## Why this is useful
 
-Restock Radar does not just flag low inventory. It shows why a SKU is risky, how lead time changes the reorder point, how much to order after MOQ rounding, which vendor batch needs attention, and which slow movers should not be reordered.
+Restock Radar 不只是提示“库存低”。它会解释某个 SKU 为什么有风险、供应商交期如何改变补货点、按 MOQ 取整后建议补多少、哪个供应商批次需要优先处理，以及哪些慢销品不应该继续补货。
 
-## Key Features
+## 核心功能
 
-- Flexible CSV mapping for common inventory export headers.
-- Reorder point and safety stock calculation based on sales velocity and supplier lead time.
-- Stockout date and revenue-at-risk estimate.
-- ABC/XYZ classification for high-value and variable-demand items.
-- Vendor purchase board for grouping reorder actions.
-- Markdown and JSON exports saved locally.
-- Browser UI that runs on localhost with no account and no external API.
+- 常见库存导出字段的弹性 CSV 映射。
+- 基于销售速度和供应商交期计算补货点与安全库存。
+- 预计断货日期和断货期间收入风险估算。
+- ABC/XYZ 分类，用于区分高价值和波动需求商品。
+- 按供应商聚合采购动作。
+- 本地导出 Markdown 和 JSON 报告。
+- 无账号、无外部 API、本地浏览器运行。
 
-## Demo / Screenshots
+## 演示 / 截图
 
 ![Restock Radar dashboard](docs/restock-radar-demo.png)
 
-The sample dataset includes 30 SKUs with stockouts, fast movers, slow movers, inbound inventory, multiple vendors, packaging supplies, and perishable goods.
+样例数据包含 30 个 SKU，包括已断货商品、快销品、慢销品、在途库存、多供应商、包装耗材和易耗食品。
 
-## Quick Start
+## 快速开始
 
 ```bash
 python server.py
 ```
 
-Open `http://127.0.0.1:8783`, click `Load realistic sample`, then `Analyze restock risk`.
+打开 `http://127.0.0.1:8783`，点击 `Load realistic sample`，再点击 `Analyze restock risk`。
 
-## Example Input / Output
+## 输入 / 输出示例
 
-Input: `samples/inventory_30_skus.csv`
+输入：`samples/inventory_30_skus.csv`
 
-Output:
+输出：
 
 - `outputs/restock-radar-report.md`
 - `outputs/restock-radar-report.json`
-- committed examples: `examples/restock-radar-report.md` and `examples/restock-radar-report.json`
+- 仓库内示例：`examples/restock-radar-report.md` 和 `examples/restock-radar-report.json`
 
-The report contains an executive summary, priority reorder queue, vendor purchase summary, item-level rationale, and sensitivity notes.
+报告包含摘要、补货优先队列、供应商采购汇总、单品解释和敏感性提示。
 
-## Use Cases
+## 使用场景
 
-- A cafe checks which packaging, milk, pastry, and retail items need ordering this week.
-- A solo e-commerce shop reviews which SKUs are about to stock out before a weekend promotion.
-- A small retailer groups purchase actions by vendor before sending purchase orders.
-- An operator identifies slow movers that should not be reordered.
+- 咖啡店每周检查包装杯、奶、烘焙品和零售商品该补什么。
+- 小电商在周末促销前检查哪些 SKU 可能断货。
+- 小零售商按供应商整理本周采购动作。
+- 店主识别不该继续补货的慢销品。
 
-## How It Works
+## 工作原理
 
-Restock Radar maps common CSV headers into a normalized inventory model. It estimates weighted daily sales from 7-day, 30-day, and 90-day sales fields, calculates lead-time demand, adds safety stock based on demand variability, rounds suggested orders to MOQ, and ranks items by severity. The sensitivity view shows how demand or lead-time changes affect reorder points.
+Restock Radar 会把常见 CSV 表头映射成统一库存模型。它用 7 天、30 天、90 天销量估算加权日销量，再结合供应商交期计算交期需求，根据需求波动加入安全库存，按最小起订量取整建议采购数量，并按严重程度排序。敏感性结果会展示需求或交期变化对补货点的影响。
 
-## Project Structure
+## 项目结构
 
 ```text
-restock_radar/analyzer.py   core import and reorder analysis
-server.py                   local web server and API
-web/                        browser dashboard
-samples/                    realistic and malformed CSV fixtures
-tests/                      unit tests
-scripts/smoke_test.py       user-perspective smoke test
+restock_radar/analyzer.py   核心导入和补货分析
+server.py                   本地 Web 服务和 API
+web/                        浏览器看板
+samples/                    真实感和异常 CSV 样例
+tests/                      单元测试
+scripts/smoke_test.py       用户视角 smoke test
 ```
 
-## Roadmap
+## 路线图
 
-- Shopify/Square/QuickBooks export presets.
-- Purchase order draft generation.
-- Multi-location transfer suggestions.
-- Supplier-specific lead-time history.
-- Screenshot/GIF for GitHub launch.
+- Shopify / Square / QuickBooks 导出预设。
+- 采购单草稿生成。
+- 多仓/多门店调拨建议。
+- 供应商历史交期记录。
+- GitHub 发布用截图 / GIF。
 
-## Limitations
+## 限制
 
-Restock Radar is a local planning tool, not an accounting system or a live POS integration. It does not connect to Shopify, Square, QuickBooks, or suppliers yet. Revenue-at-risk and reorder recommendations are estimates and should be reviewed before placing purchase orders.
+Restock Radar 是本地补货规划工具，不是会计系统，也不是实时 POS 集成。它目前不会连接 Shopify、Square、QuickBooks 或供应商系统。收入风险和补货建议都是估算，正式下采购单前需要人工复核。
 
-## License
+## 许可证
 
 MIT
 
-## Language
+## 语言
 
-- English: `README.md`
-- Chinese: `README.zh-CN.md`
+- 中文：`README.zh-CN.md`
+- English：`README.md`
